@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game Demo</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Times New Roman', Times, serif;
+      color: #ccc;
+      background-color: #0a0a0a;
+      min-height: 100vh;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      padding: 14px 28px;
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 32px;
+      z-index: 100;
+      background-color: rgba(30, 30, 30, 0.85);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    nav a {
+      color: #999;
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+    nav a.active, nav a:hover { color: #fff; }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 80px 24px 140px;
+    }
+
+    /* Header area */
+    .header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+    .header-img {
+      width: 100%;
+      max-width: 500px;
+      border-radius: 12px;
+      border: 1px solid #222;
+      margin-bottom: 24px;
+    }
+    h2 {
+      font-size: 2rem;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+    .subtitle {
+      opacity: 0.4;
+      font-style: italic;
+      margin-bottom: 20px;
+    }
+
+    /* Button */
+    .btn-open {
+      display: flex;
+      padding: 12px 32px;
+      background: #fff;
+      color: #0a0a0a;
+      text-decoration: none;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+      transition: opacity 0.2s;
+      margin-bottom: 40px;
+      text-align: center;
+    }
+    .btn-open:hover { opacity: 0.8; }
+
+    /* Iframe */
+    .iframe-wrapper {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #222;
+      background: #111;
+      margin-bottom: 40px;
+    }
+    .iframe-wrapper iframe {
+      width: 100%;
+      height: 600px;
+      border: none;
+      display: block;
+    }
+    .hint {
+      text-align: center;
+      font-size: 0.82rem;
+      opacity: 0.35;
+      font-style: italic;
+      margin-bottom: 56px;
+    }
+
+    /* Bottom gallery */
+    .bottom-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+    }
+    .bottom-gallery img {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid #222;
+      display: block;
+    }
+    .gallery-label {
+      font-size: 0.85rem;
+      opacity: 0.4;
+      margin-bottom: 12px;
+    }
+
+    .watermark {
+      position: fixed;
+      top: 16px;
+      left: 20px;
+      font-size: 0.8rem;
+      color: #fff;
+      z-index: 100;
+      pointer-events: none;
+    }
+
+    @media (max-width: 768px) {
+      h2 { font-size: 1.5rem; }
+      .iframe-wrapper iframe { height: 400px; }
+      nav { left: 16px; right: 16px; transform: none; gap: 16px; padding: 12px 20px; }
+    }
+    @media (max-width: 480px) {
+      .iframe-wrapper iframe { height: 300px; }
+      .bottom-gallery { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="watermark">JaysonC 9F.15</div>
+
+  <nav>
+    <a href="page1.html">Biodata</a>
+    <a href="page2.html">Cara Bermain</a>
+    <a href="page3.html" class="active">Main Game</a>
+  </nav>
+
+  <div class="container">
+
+    <!-- Iframe -->
+    <div class="iframe-wrapper">
+      <iframe
+        src="https://crabrun.netlify.app/"
+        title="Crab Runner Game"
+        allowfullscreen
+        loading="lazy"
+      ></iframe>
+    </div>
+    <a href="https://crabrun.netlify.app/" class="btn-open">
+        Buka link game
+      </a>
+    <p class="hint">Pencet bendera ijo untuk mulai.
+      Music: School Rooftop (Bird Sounds)
+    </p>
+
+    <!-- Header -->
+    <div class="header">
+      <img src="game-play.png" alt="Crab Runner" class="header-img">
+      <h2>Crab Runner</h2>
+      <p class="subtitle">Game santai yang bisa dimainkan di browser, Goodluck.</p>
+    </div>
+
+    <!-- Bottom images -->
+    <p class="gallery-label">Screenshots</p>
+    <div class="bottom-gallery">
+      <img src="game-title.png" alt="Gameplay Screenshot">
+      <img src="game-about.png" alt="About Screen">
+      <img src="game-over.png" alt="Game Over Screen">
+    </div>
+
+  </div>
+
+</body>
+</html>

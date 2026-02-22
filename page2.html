@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Play</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Times New Roman', Times, serif;
+      color: #ccc;
+      background-color: #0a0a0a;
+      min-height: 100vh;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      padding: 14px 28px;
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 32px;
+      z-index: 100;
+      background-color: rgba(30, 30, 30, 0.85);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    nav a {
+      color: #999;
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+    nav a.active, nav a:hover { color: #fff; }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 80px 24px 140px;
+    }
+    h2 {
+      font-size: 2rem;
+      color: #fff;
+      margin-bottom: 24px;
+    }
+
+    /* Screenshot gallery */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 56px;
+    }
+    .gallery img {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid #222;
+      display: block;
+    }
+
+    /* Steps - flexible grid */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 64px;
+    }
+    .step {
+      background: #141414;
+      border: 1px solid #222;
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .step-num {
+      display: inline-block;
+      width: 32px;
+      height: 32px;
+      line-height: 32px;
+      text-align: center;
+      border-radius: 50%;
+      background: #222;
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: bold;
+      margin-bottom: 12px;
+    }
+    .step h4 {
+      color: #eee;
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+    .step p {
+      font-size: 0.88rem;
+      line-height: 1.6;
+      opacity: 0.7;
+    }
+
+    /* Characters - flexible grid, no empty space */
+    .chars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+    }
+    .char {
+      background: #141414;
+      border: 1px solid #222;
+      border-radius: 12px;
+      padding: 24px;
+      text-align: center;
+    }
+    .char-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #1e1e1e;
+      border: 1px solid #333;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 12px;
+      overflow: hidden;
+    }
+    .char-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .char-icon span {
+      font-size: 0.75rem;
+      color: #666;
+      font-style: italic;
+    }
+    .char h4 {
+      color: #eee;
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+    .char p {
+      font-size: 0.84rem;
+      line-height: 1.6;
+      opacity: 0.65;
+    }
+    .char-role {
+      display: inline-block;
+      font-size: 0.72rem;
+      padding: 3px 10px;
+      border-radius: 8px;
+      background: #1e1e1e;
+      border: 1px solid #2a2a2a;
+      margin-top: 10px;
+      color: #aaa;
+    }
+
+    .watermark {
+      position: fixed;
+      top: 16px;
+      left: 20px;
+      font-size: 0.8rem;
+      color: #fff;
+      z-index: 100;
+      pointer-events: none;
+    }
+
+    @media (max-width: 600px) {
+      h2 { font-size: 1.5rem; }
+      .gallery { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: 1fr; }
+      .chars { grid-template-columns: repeat(2, 1fr); }
+      nav { left: 16px; right: 16px; transform: none; gap: 16px; padding: 12px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="watermark">JaysonC 9F.15</div>
+
+  <nav>
+    <a href="page1.html">Biodata</a>
+    <a href="page2.html" class="active">Cara Bermain</a>
+    <a href="page3.html">Main Game</a>
+  </nav>
+
+  <div class="container">
+
+    <!-- Cara Bermain -->
+    <h2>Cara Bermain</h2>
+    <div class="steps">
+      <div class="step">
+        <span class="step-num">1</span>
+        <h4>Mulai Game</h4>
+        <p>Klik tombol Start pada layar utama untuk memulai permainan.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">2</span>
+        <h4>Lompat</h4>
+        <p>Tekan tombol Space pada keyboard untuk membuat kepiting melompat.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">3</span>
+        <h4>Hindari Spike</h4>
+        <p>Hindari semua rintangan spike yang muncul di sepanjang jalan.</p>
+      </div>
+
+    </div>
+
+    <!-- Karakter / Sprite -->
+    <h2>Karakter / Sprite</h2>
+    <div class="chars">
+      <div class="char">
+        <div class="char-icon">
+          <img src="sprite-crab.png" alt="Crab">
+        </div>
+        <h4>Crab</h4>
+        <p>Karakter utama. Kepiting pixel art yang berlari dan melompat menghindari rintangan.</p>
+        <span class="char-role">Karakter Utama</span>
+      </div>
+      <div class="char">
+        <div class="char-icon">
+          <img src="game-spike.png" alt="Spike">
+        </div>
+        <h4>Spike</h4>
+        <p>Rintangan berbentuk duri yang harus dihindari agar tidak game over.</p>
+        <span class="char-role">Obstacle</span>
+      </div>
+
+      <div class="char">
+        <div class="char-icon">
+          <img src="sprite-ground.png" alt="Ground">
+        </div>
+        <h4>Ground</h4>
+        <p>Platform tanah dan rumput tempat kepiting berlari.</p>
+        <span class="char-role">Environment</span>
+      </div>
+    </div>
+
+    <!-- Screenshots -->
+    <h2>Game</h2>
+    <div class="gallery">
+      <img src="game-title.png" alt="Title Screen">
+      <img src="game-play.png" alt="Gameplay">
+      <img src="game-over.png" alt="Game Over Screen">
+      <img src="game-about.png" alt="About Screen">
+    </div>
+
+  </div>
+
+</body>
+</html>
